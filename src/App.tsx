@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import Tuner from './Tuner'
 
 
 
@@ -14,7 +15,7 @@ function App() {
     <main className="app">
       <header className="app-header">
       
-        <a className="brand" href="/">
+        <a className="brand" href={import.meta.env.BASE_URL}>
           <span className="brand-icon">♫</span>
           <span>WonderTune</span>
         </a>
@@ -28,19 +29,7 @@ function App() {
 
       <section className="mode-panel">
         {activeMode === 'tuner' ? (
-          <>
-            <p className="eyebrow">CHROMATIC TUNER</p>
-            <h1>Find your note.</h1>
-            <p className="description">Tune your instrument with real-time pitch detection.</p>
-
-            <div className="note-display">
-              <span className="note-placeholder">A</span>
-              <span className="frequency">440.00 Hz</span>
-            </div>
-
-            <button type="button" className="primary-button" disabled>Tuner coming soon</button>
-            <p className="helper-text">Microphone input and pitch detection are coming next.</p>
-          </>
+          <Tuner />
         ) : (
           <>
             <p className="eyebrow">METRONOME</p>
