@@ -1,3 +1,4 @@
+import ramuneLogo from './assets/ramune.svg'
 import { useState } from 'react'
 import './App.css'
 import Tuner from './Tuner'
@@ -16,13 +17,15 @@ function App() {
       <header className="app-header">
       
         <a className="brand" href={import.meta.env.BASE_URL}>
-          <span className="brand-icon">♫</span>
+          <span className="brand-icon" aria-hidden="true">
+            <img src={ramuneLogo} width="24" height="34" alt="" />
+          </span>
           <span>WonderTune</span>
         </a>
 
         <nav className="mode-nav">
-          <button type="button" className={activeMode === 'tuner' ? 'nav-button active' : 'nav-button'} onClick={() => setMode('tuner')}>Tuner</button>
-          <button type="button" className={activeMode === 'metronome' ? 'nav-button active' : 'nav-button'} onClick={() => setMode('metronome')}>Metronome</button>
+          <button type="button" className={activeMode === 'tuner' ? 'nav-button active' : 'nav-button'} onClick={() => setMode('tuner')}>TUNER</button>
+          <button type="button" className={activeMode === 'metronome' ? 'nav-button active' : 'nav-button'} onClick={() => setMode('metronome')}>METRONOME</button>
         </nav>      
       </header>
 
@@ -49,8 +52,6 @@ function App() {
 
 
       <footer className="app-footer">
-        <span>Made for musicians.</span>
-        <span>WonderTune · Early development</span>
       </footer>
     </main>
   )

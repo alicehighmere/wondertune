@@ -143,9 +143,18 @@ export default function Tuner() {
 
   return (
     <div className="tuner">
+      {pureFifths && (['left', 'right'] as const).map(side => (
+        <svg key={side} className={`violin-hole violin-hole-${side}`} viewBox="-2 -2 61 112"
+          aria-hidden="true" focusable="false" fill="currentColor">
+          <path d="M46 9c-1-3-4-6-7-6-5 3-7 14-7 28l-.5 25 1.4 1-1.5 1
+            c-.7 19-2 33-10 41-5 5-12 7-17 2C1 97 0 93 1 88c1-5 7-7 10-3
+            3 4 1 8-2 10 1 3 4 7 7 7 8-3 10-15 10-32V57l-1.2-.9 1.3-.9
+            c.3-21-.5-38 6-48C36 0 42-1 48 4c5 4 8 9 7 13-1 4-6 5-8 2-3-3-3-7-1-10Z" />
+        </svg>
+      ))}
       <h1><button className="tuner-title" aria-pressed={pureFifths}
-        aria-label={pureFifths ? 'TUNER · Pure fifths, hold to return' : 'TUNER'}
-        style={{color: `color-mix(in srgb, #203e5a, #0065ff ${taps * 100 / 9}%)`}}
+        aria-label={pureFifths ? 'Tuner · Pure fifths, hold to return' : 'Tuner'}
+        style={{color: `color-mix(in srgb, var(--ink), #123b80 ${taps * 100 / 9}%)`}}
         onClick={tapTitle} onPointerDown={startHold} onPointerUp={cancelHold}
         onPointerCancel={cancelHold} onPointerLeave={cancelHold} onBlur={cancelHold}
         onKeyDown={event => {
@@ -159,7 +168,14 @@ export default function Tuner() {
             cancelHold()
             tapTitle()
           }
-        }}>TUNER{pureFifths && <small>Pure fifths</small>}</button></h1>
+        }}>
+          <svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true">
+            <g transform="translate(78 124) rotate(41)" stroke="currentColor" strokeWidth="11" fill="none">
+              <path d="M-17-144V-4a17 17 0 0 0 34 0v-140M0 13v69" />
+              <circle cy="82" r="11" fill="currentColor" stroke="none" />
+            </g>
+          </svg>
+        </button></h1>
       <div className="tuner-reading">
         <strong>{reading?.note ?? '–'}</strong>
       </div>
@@ -179,7 +195,7 @@ export default function Tuner() {
           aria-expanded={panel === 'reference'} onClick={() => {
             setPanel(panel === 'reference' ? null : 'reference')
             setManual(false)
-          }}>{reference}Hz</button>
+          }}><span><span className="setting-value">{reference}</span>Hz</span></button>
       <button type="button" className="mic-button" data-state={mic} aria-label={micAction}
         title={micAction} onClick={mic === 'idle' ? start : stop}>
         <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor"
@@ -190,7 +206,7 @@ export default function Tuner() {
       </button>
         <button className="mic-button" aria-label={`Tolerance, plus or minus ${tolerance} cents`}
           aria-expanded={panel === 'tolerance'}
-          onClick={() => setPanel(panel === 'tolerance' ? null : 'tolerance')}>±{tolerance}¢</button>
+          onClick={() => setPanel(panel === 'tolerance' ? null : 'tolerance')}><span><span className="setting-value">±{tolerance}</span>¢</span></button>
       </div>
       {error && <p className="tuner-error" role="alert">{error}</p>}
       {panel && <fieldset className="setting-menu" data-panel={panel}>

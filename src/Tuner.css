@@ -1,7 +1,7 @@
 .tuner {
   width: min(100%, 610px);
   padding: clamp(20px, 5vw, 48px);
-  color: #203e5ae8;
+  color: var(--ink);
   text-shadow: 0 1px 2px #ffffff80;
   border: 1px solid #ffffffb8;
   border-radius: 36px;
@@ -14,7 +14,7 @@
 #root:has(.tuner) { width: 100%; border: 0; }
 .app:has(.tuner) { background: #cdeafa url('./assets/aero-water.jpg') center / cover; }
 .app:has(.tuner) :is(.app-header, .app-footer) { border-color: #ffffff70; }
-.app:has(.tuner) :is(.brand, .app-footer, .nav-button) { color: #203e5ae8; text-shadow: 0 1px 2px #ffffff80; }
+.app:has(.tuner) :is(.brand, .app-footer, .nav-button) { color: var(--ink); text-shadow: 0 1px 2px #ffffff80; }
 .app:has(.tuner) :is(.brand-icon, .mode-nav, .mic-button, .nav-button.active) {
   border: 1px solid #ffffffa8;
   background: linear-gradient(150deg, #ffffff81, #bce7ff30 65%, #f4fcff58);
@@ -23,12 +23,12 @@
   backdrop-filter: blur(7px);
 }
 .app:has(.tuner) :is(.mic-button, .nav-button.active) {
-  color: #203e5ae8;
+  color: var(--ink);
   background-color: #6bbef16b;
   text-shadow: 0 1px 2px #ffffff80;
 }
 .tuner :is(h1, .tuner-reading strong) {
-  color: #203e5ae8;
+  color: var(--ink);
   text-shadow: 0 1px 2px #ffffff80;
 }
 .tuner-reading { display: grid; gap: 12px; margin: 28px 0 34px; }
@@ -96,10 +96,11 @@
 .app:has(.tuner) .mic-button[data-state="listening"] { background-color: #3cae967d; }
 .app:has(.tuner) .mic-button[data-state="starting"] { border-style: dashed; }
 .tuning-labels > span { font-size: 1.35rem; }
-.tuner-error { margin-top: 12px; color: #8e2b28; }
+.tuner-error { margin-top: 12px; color: var(--ink); }
 
 .control-row { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 24px); }
 .control-row .mic-button { padding: 0; font: 600 0.76rem var(--sans); }
+.control-row .setting-value { font-size: 1.05rem; }
 .tuning-labels svg:last-child { justify-self: end; }
 .setting-menu {
   display: grid; gap: 4px; margin: 18px auto; padding: 12px; max-width: 280px;
@@ -108,7 +109,7 @@
 .setting-menu legend { background: #d9eef9; border-radius: 8px; padding: 2px 8px; font-size: .8rem; }
 .setting-menu button { padding: 8px; background: transparent; color: inherit; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
 .setting-menu button:is(:hover,[aria-pressed=true]) { background: #ffffff26; border-color: #ffffff70; }
-.setting-menu input { width: 72px; }
+.setting-menu input { color: var(--ink); width: 72px; }
 .tuner .tuner-error { color: inherit; }
 .tuner-extras { margin-top: 16px; font-size: 0.82rem; text-align: left; }
 .tuner-extras summary { width: fit-content; cursor: pointer; }
@@ -119,19 +120,23 @@
 }
 
 .app .tuner h1 { font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: .13em; }
-.app :is(.app-header .brand,.app-footer,.app-header .nav-button,.app-header .nav-button.active) { color: #203e5ae8; text-shadow: 0 1px 2px #fff9; }
+.app :is(.app-header .brand,.app-footer,.app-header .nav-button,.app-header .nav-button.active) { color: var(--ink); text-shadow: 0 1px 2px #fff9; }
 
 .control-row .mic-button[aria-expanded] { width: 84px; height: 60px; border-radius: 999px; }
 
 .tuner { position: relative; }
 .tuner-title {
-  width: 76px; height: 76px; border-radius: 19px; padding: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  padding: 0;
   border: 1px solid #ffffffbc; background: linear-gradient(145deg,#ffffff78,#cfebfa36);
   box-shadow: inset 0 1px 3px white, 0 3px 9px #23507621;
-  font: 650 .85rem var(--sans); letter-spacing: .08em; cursor: pointer;
+  cursor: pointer;
   touch-action: manipulation; user-select: none; -webkit-user-select: none;
 }
-.tuner-title small { display: block; font-size: .56rem; letter-spacing: .02em; }
 .setting-menu {
   position: absolute; z-index: 2; bottom: 98px; margin: 0; width: min(220px, 91%);
   grid-template-columns: repeat(2,minmax(0,1fr));
@@ -148,3 +153,18 @@
   .setting-menu[data-panel=reference] { left: auto; right: calc(100% + 12px); }
   .setting-menu[data-panel=tolerance] { right: auto; left: calc(100% + 12px); }
 }
+
+.violin-hole {
+  position: absolute;
+  top: clamp(31px, 5vw, 48px);
+  height: clamp(84px, 13vw, 128px);
+  width: auto;
+  color: var(--ink);
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 0 #ffffffb3);
+  pointer-events: none;
+}
+.violin-hole-left { left: 9%; }
+.violin-hole-right { right: 9%; transform: scaleX(-1); }
