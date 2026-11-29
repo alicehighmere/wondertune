@@ -8,10 +8,10 @@
   text-shadow: 0 1px 2px #ffffff80;
   border: 1px solid #ffffffb8;
   border-radius: 36px;
-  background: linear-gradient(135deg, #ffffff64, #e7f7ff24 52%, #effaff50);
+  background: linear-gradient(135deg, #ffffff38, #e7f7ff10 52%, #effaff29);
   box-shadow: inset 2px 2px 5px #ffffffcf, inset -2px -2px 6px #effaffaa, 0 20px 48px #19527f29;
-  -webkit-backdrop-filter: blur(12px) saturate(115%);
-  backdrop-filter: blur(12px) saturate(115%);
+  -webkit-backdrop-filter: blur(5px) saturate(115%);
+  backdrop-filter: blur(5px) saturate(115%);
 }
 
 #root:has(.tuner) { width: 100%; border: 0; }
@@ -20,14 +20,14 @@
 .app:has(.tuner) :is(.brand, .app-footer, .nav-button) { color: var(--ink); text-shadow: 0 1px 2px #ffffff80; }
 .app:has(.tuner) :is(.brand-icon, .mode-nav, .mic-button, .nav-button.active) {
   border: 1px solid #ffffffa8;
-  background: linear-gradient(150deg, #ffffff81, #bce7ff30 65%, #f4fcff58);
+  background: linear-gradient(150deg, #ffffff50, #bce7ff20 65%, #f4fcff32);
   box-shadow: inset 0 1px 3px #ffffffcb, 0 3px 9px #23507621;
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 .app:has(.tuner) :is(.mic-button, .nav-button.active) {
   color: var(--ink);
-  background-color: #6bbef16b;
+  background-color: #6bbef14d;
   text-shadow: 0 1px 2px #ffffff80;
 }
 .tuner :is(h1, .tuner-reading strong) {
@@ -45,7 +45,7 @@
   padding: 0 18px;
   border: 1px solid #ffffffba;
   border-radius: 999px;
-  background: linear-gradient(#4c8ab566, #faffff90 14%, #b4e6fd40 32%, #4187b24f 73%, #edffffae);
+  background: linear-gradient(#4c8ab566, #faffff65 14%, #b4e6fd28 32%, #4187b24f 73%, #edffff88);
   box-shadow: inset 1px 2px 5px #2755766b, inset -1px -1px 3px #fff, 0 3px 5px #23476428;
   transition: background-color 180ms;
 }
@@ -136,7 +136,7 @@
   height: 72px;
   border-radius: 50%;
   padding: 0;
-  border: 1px solid #ffffffbc; background: linear-gradient(145deg,#ffffff78,#cfebfa36);
+  border: 1px solid #ffffffbc; background: linear-gradient(145deg,#ffffff49,#cfebfa24);
   box-shadow: inset 0 1px 3px white, 0 3px 9px #23507621;
   cursor: pointer;
   touch-action: manipulation; user-select: none; -webkit-user-select: none;
@@ -144,11 +144,11 @@
 .setting-menu {
   position: absolute; z-index: 2; bottom: 98px; margin: 0; width: min(220px, 91%);
   grid-template-columns: repeat(2,minmax(0,1fr));
-  background: linear-gradient(140deg,#f4fcffd9,#c6e6f2af);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(140deg,#f4fcffa6,#c6e6f278);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   box-shadow: inset 0 1px 2px white, 0 8px 25px #214e742e;
 }
-.setting-menu legend { background: #e1f2faeb; }
+.setting-menu legend { background: #e1f2fabe; }
 .setting-menu button:last-of-type, .setting-menu form { grid-column: 1 / -1; }
 .setting-menu[data-panel=reference] { left: 3%; }
 .setting-menu[data-panel=tolerance] { right: 3%; grid-template-columns: 1fr; }
@@ -194,7 +194,7 @@
 .mode-nav::before {
   content: ''; position: absolute; inset-block: 5px; left: 5px;
   width: calc(50% - 5px); border-radius: 999px; pointer-events: none;
-  background: linear-gradient(145deg,#ffffffab,#8ecffb77 70%,#edfbff99);
+  background: linear-gradient(145deg,#ffffff77,#8ecffb55 70%,#edfbff60);
   box-shadow: inset 0 1px 3px white, 0 2px 6px #28567c30;
   transition: left 720ms cubic-bezier(.32,.06,.2,1), right 720ms cubic-bezier(.32,.06,.2,1);
   width: auto; right: calc(50% + 0px); transition-delay: 0ms, 100ms;

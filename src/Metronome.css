@@ -6,7 +6,7 @@
 
   border-radius: 50%;
   border: 1px solid #ffffffe0;
-  background: radial-gradient(circle at 30% 23%, white, transparent 31%), linear-gradient(145deg,#ebffff96,#579ac18a);
+  background: radial-gradient(circle at 30% 23%, white, transparent 31%), linear-gradient(145deg,#ebffff68,#579ac16b);
   box-shadow: inset -1px -2px 4px #477fa155, 0 2px 3px #20476130;
 }
 .beat-drops button[data-lit=true] {
@@ -16,7 +16,7 @@
 }
 .metronome input[type=number] {
   justify-self: center; text-align: center; color: var(--ink);
-  background: #ffffff85; border: 1px solid #ffffffbd; border-radius: 10px; padding: 6px;
+  background: #ffffff52; border: 1px solid #ffffffbd; border-radius: 10px; padding: 6px;
 }
 .bar-number, .bar-input {
   font: 600 clamp(2.4rem, 7vw, 3.4rem)/1 var(--sans);
