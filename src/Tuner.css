@@ -1,6 +1,6 @@
 .tuner {
   --drop-width: 27px;
-  --drop-height: 24px;
+  --drop-height: var(--drop-width);
   --status-height: 24px;
   width: min(100%, 610px);
   padding: clamp(20px, 5vw, 48px);
@@ -67,7 +67,7 @@
   height: var(--drop-height);
   transform: translate(-50%, -50%);
   border: 1px solid #efffffbb;
-  border-radius: 48% 52% 46% 54%;
+  border-radius: 50%;
   background: radial-gradient(ellipse at 34% 19%, #fff, transparent 32%),
     radial-gradient(ellipse at 53% 86%, #dcfbffeb, transparent 48%),
     linear-gradient(120deg, #9edff355, #297da77a 72%, #c1f7ff);

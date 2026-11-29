@@ -176,8 +176,7 @@ export default function Metronome() {
           event.currentTarget.value = String(tempo)
           setBpm(tempo)
         }} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} />
-      <div><button aria-label="Decrease tempo" disabled={bpm <= 30} onClick={() => setBpm(value => Math.max(30, value - 1))}>−1</button>
-        <button aria-label="Increase tempo" disabled={bpm >= 240} onClick={() => setBpm(value => Math.min(240, value + 1))}>+1</button></div>
+
     </fieldset>}
     {error && <p className="tuner-error" role="alert">{error}</p>}
   </div>

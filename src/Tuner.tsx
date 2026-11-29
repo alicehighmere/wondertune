@@ -20,10 +20,7 @@ function WaterDrop({ position }: { position: number }) {
       const settled = reduced || Math.abs(distance) < 0.08
       displayed.current = settled ? position : displayed.current + distance * (1 - Math.exp(-(now - last) / 205))
       last = now
-      const stretch = settled ? 0 : Math.min(Math.abs(distance) / 100, 0.32)
       drop!.style.left = displayed.current + '%'
-      drop!.style.transform = `translate(-50%, -50%) scale(${1 + stretch}, ${1 / (1 + stretch)})`
-      drop!.style.borderRadius = distance > 0 ? '63% 42% 44% 61%' : '42% 63% 61% 44%'
       if (!settled) frame = requestAnimationFrame(move)
     }
     frame = requestAnimationFrame(move)
