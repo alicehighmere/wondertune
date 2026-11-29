@@ -37,7 +37,7 @@ export default function Tuner() {
   const [reference, setReference] = useState(defaultReference)
   const [tolerance, setTolerance] = useState(5)
   const [taps, setTaps] = useState(0)
-  const pureFifths = taps === 9
+  const pureFifths = taps === 3
   const holdTimer = useRef<number | undefined>(undefined)
   const held = useRef(false)
   const lastTap = useRef(0)
@@ -154,7 +154,7 @@ export default function Tuner() {
       ))}
       <h1><button className="tuner-title" aria-pressed={pureFifths}
         aria-label={pureFifths ? 'Tuner · Pure fifths, hold to return' : 'Tuner'}
-        style={{color: `color-mix(in srgb, var(--ink), #123b80 ${taps * 100 / 9}%)`}}
+        style={{color: `color-mix(in srgb, var(--ink), #123b80 ${taps * 100 / 3}%)`}}
         onClick={tapTitle} onPointerDown={startHold} onPointerUp={cancelHold}
         onPointerCancel={cancelHold} onPointerLeave={cancelHold} onBlur={cancelHold}
         onKeyDown={event => {
