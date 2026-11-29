@@ -5,6 +5,33 @@ import './Tuner.css'
 const presets = [415, 440, 442, 443]
 const defaultReference = 440
 
+function WaterDrop({ position }: { position: number }) {
+  const element = useRef<HTMLSpanElement>(null)
+  const displayed = useRef(50)
+
+  useEffect(() => {
+    const drop = element.current
+    if (!drop) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frame = 0
+    let last = performance.now()
+    function move(now: number) {
+      const distance = position - displayed.current
+      const settled = reduced || Math.abs(distance) < 0.08
+      displayed.current = settled ? position : displayed.current + distance * (1 - Math.exp(-(now - last) / 205))
+      last = now
+      const stretch = settled ? 0 : Math.min(Math.abs(distance) / 100, 0.32)
+      drop!.style.left = displayed.current + '%'
+      drop!.style.transform = `translate(-50%, -50%) scale(${1 + stretch}, ${1 / (1 + stretch)})`
+      drop!.style.borderRadius = distance > 0 ? '63% 42% 44% 61%' : '42% 63% 61% 44%'
+      if (!settled) frame = requestAnimationFrame(move)
+    }
+    frame = requestAnimationFrame(move)
+    return () => cancelAnimationFrame(frame)
+  }, [position])
+  return <span ref={element} className="tuning-drop" />
+}
+
 export default function Tuner() {
   const [referenceInput, setReferenceInput] = useState(String(defaultReference))
   const [reference, setReference] = useState(defaultReference)
@@ -12,6 +39,8 @@ export default function Tuner() {
   const [pureFifths, setPureFifths] = useState(false)
   const [frequency, setFrequency] = useState<number | null>(null)
   const [mic, setMic] = useState<'idle' | 'starting' | 'listening'>('idle')
+  const [panel, setPanel] = useState<'reference' | 'tolerance' | null>(null)
+  const [manual, setManual] = useState(false)
   const [error, setError] = useState('')
   const cleanup = useRef<(() => void) | null>(null)
   useEffect(() => () => cleanup.current?.(), [])
@@ -85,69 +114,69 @@ export default function Tuner() {
   const inTune = reading !== null && Math.abs(cents) <= tolerance
   const position = 50 + Math.max(-50, Math.min(50, cents))
   const status = reading
-    ? inTune ? 'In tune' : cents < 0 ? 'Flat' : 'Sharp'
-    : mic === 'listening' ? 'Play a steady note' : 'Microphone off'
+    ? inTune ? 'In tune' : ''
+    : mic === 'listening' ? 'Play a steady note' : mic === 'starting' ? 'Waiting for permission' : ''
+  const micAction = mic === 'idle' ? 'Start microphone' : mic === 'starting' ? 'Cancel microphone request' : 'Stop microphone'
 
   return (
     <div className="tuner">
-      <h1>Tuner</h1>
+      <h1>TUNER</h1>
       <div className="tuner-reading">
         <strong>{reading?.note ?? '–'}</strong>
-        <span>{frequency === null ? '– Hz' : frequency.toFixed(2) + ' Hz'}</span>
       </div>
       <div className={inTune ? 'tuning-track in-tune' : 'tuning-track'} aria-hidden="true">
         <div className="tuning-rail">
           <span className="tuning-centre" />
-          <span className="tuning-drop" style={{ left: position + '%' }} />
+          <WaterDrop position={position} />
         </div>
       </div>
       <div className="tuning-labels">
-        <span>Flat</span>
-        <strong>{status}{reading && ' · ' + (cents >= 0 ? '+' : '') + cents.toFixed(1) + ' ¢'}</strong>
-        <span>Sharp</span>
+        <svg role="img" aria-label="Flat" viewBox="0 0 20 20" width="18" height="18"><path d="M7 2v16c3-1 7-5 6-8-1-2-4-2-6 1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <strong>{status}{reading && (inTune ? ' · ' : '') + (cents >= 0 ? '+' : '') + cents.toFixed(1) + ' ¢'}</strong>
+        <svg role="img" aria-label="Sharp" viewBox="0 0 20 20" width="18" height="18"><path d="M7 3v14m5-15v14M4 8l11-3M4 13l11-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </div>
-      <button type="button" className="primary-button" onClick={mic === 'idle' ? start : stop}>
-        {mic === 'idle' ? 'Start microphone' : mic === 'starting' ? 'Cancel microphone request' : 'Stop microphone'}
+      <div className="control-row">
+        <button className="mic-button" aria-label={`Reference A4, ${reference} Hz`}
+          aria-expanded={panel === 'reference'} onClick={() => {
+            setPanel(panel === 'reference' ? null : 'reference')
+            setManual(false)
+          }}>{reference}Hz</button>
+      <button type="button" className="mic-button" data-state={mic} aria-label={micAction}
+        title={micAction} onClick={mic === 'idle' ? start : stop}>
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor"
+          strokeWidth="1.65" strokeLinecap="round" aria-hidden="true">
+          <rect x="9" y="2.5" width="6" height="12" rx="3" />
+          <path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5m-3 0h6" />
+        </svg>
       </button>
-      {error && <p className="tuner-error" role="alert">{error}</p>}
-      <div className="tuner-settings">
-        <label>
-          Reference A4
-          <span className="reference-input">
-            <input type="number" min="400" max="480" step="any" value={referenceInput}
-              onChange={event => {
-                const value = event.currentTarget.valueAsNumber
-                setReferenceInput(event.currentTarget.value)
-                if (value >= 400 && value <= 480) setReference(value)
-              }}
-              onBlur={() => setReferenceInput(String(reference))} />
-            <span>Hz</span>
-          </span>
-        </label>
-        <label>
-          Preset
-          <select value={presets.includes(reference) ? reference : 'custom'} onChange={event => {
-            setReference(Number(event.target.value))
-            setReferenceInput(event.target.value)
-          }}>
-            <option value="custom" disabled>Custom</option>
-            {presets.map(preset => <option key={preset} value={preset}>A4 = {preset} Hz</option>)}
-          </select>
-        </label>
-        <label>
-          Tolerance
-          <select value={tolerance} onChange={event => setTolerance(Number(event.target.value))}>
-            <option value={5}>Standard (±5 ¢)</option>
-            <option value={3}>Fine (±3 ¢)</option>
-            <option value={1}>Ultra Fine (±1 ¢)</option>
-          </select>
-        </label>
+        <button className="mic-button" aria-label={`Tolerance, plus or minus ${tolerance} cents`}
+          aria-expanded={panel === 'tolerance'}
+          onClick={() => setPanel(panel === 'tolerance' ? null : 'tolerance')}>±{tolerance}¢</button>
       </div>
+      {error && <p className="tuner-error" role="alert">{error}</p>}
+      {panel && <fieldset className="setting-menu">
+        <legend>{panel === 'reference' ? 'Reference pitch · A4' : 'Tuning tolerance'}</legend>
+        {panel === 'reference' ? <>
+          {presets.map(value => <button key={value} aria-pressed={reference === value}
+            onClick={() => { setReference(value); setPanel(null) }}>A4 = {value} Hz</button>)}
+          <button onClick={() => { setManual(true); setReferenceInput(String(reference)) }}>Custom frequency…</button>
+          {manual && <form onSubmit={event => {
+            event.preventDefault()
+            setReference(Number(referenceInput))
+            setPanel(null)
+          }}>
+            <label>A4 (400–480 Hz) <input type="number" required autoFocus min="400" max="480"
+              step="0.1" value={referenceInput} onChange={event => setReferenceInput(event.target.value)} /></label>
+            <button>Apply</button>
+          </form>}
+        </> : [[1, 'Ultra fine'], [3, 'Fine'], [5, 'Standard']].map(([value, label]) =>
+          <button key={value} aria-pressed={value === tolerance}
+            onClick={() => { setTolerance(Number(value)); setPanel(null) }}>{label} · ±{value} cents</button>)}
+      </fieldset>}
       <details className="tuner-extras">
         <summary>More tuning options{pureFifths && ' · Pure fifths on'}</summary>
         <label><input type="checkbox" checked={pureFifths}
           onChange={event => setPureFifths(event.target.checked)} /> Pure fifths · violin</label>
-        <p>Matches the nearest open string: G3, D4, A4 or E5.</p>
       </details>
     </div>
   )
