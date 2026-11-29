@@ -36,7 +36,30 @@ export default function Tuner() {
   const [referenceInput, setReferenceInput] = useState(String(defaultReference))
   const [reference, setReference] = useState(defaultReference)
   const [tolerance, setTolerance] = useState(5)
-  const [pureFifths, setPureFifths] = useState(false)
+  const [taps, setTaps] = useState(0)
+  const pureFifths = taps === 9
+  const holdTimer = useRef<number | undefined>(undefined)
+  const held = useRef(false)
+  const lastTap = useRef(0)
+  const cancelHold = () => window.clearTimeout(holdTimer.current)
+  useEffect(() => cancelHold, [])
+
+  function startHold() {
+    cancelHold()
+    held.current = false
+    if (pureFifths) holdTimer.current = window.setTimeout(() => {
+      held.current = true
+      lastTap.current = 0
+      setTaps(0)
+    }, 2000)
+  }
+
+  function tapTitle() {
+    if (held.current || pureFifths) return
+    const now = performance.now()
+    setTaps(now - lastTap.current > 1800 ? 1 : taps + 1)
+    lastTap.current = now
+  }
   const [frequency, setFrequency] = useState<number | null>(null)
   const [mic, setMic] = useState<'idle' | 'starting' | 'listening'>('idle')
   const [panel, setPanel] = useState<'reference' | 'tolerance' | null>(null)
@@ -120,7 +143,23 @@ export default function Tuner() {
 
   return (
     <div className="tuner">
-      <h1>TUNER</h1>
+      <h1><button className="tuner-title" aria-pressed={pureFifths}
+        aria-label={pureFifths ? 'TUNER · Pure fifths, hold to return' : 'TUNER'}
+        style={{color: `color-mix(in srgb, #203e5a, #0065ff ${taps * 100 / 9}%)`}}
+        onClick={tapTitle} onPointerDown={startHold} onPointerUp={cancelHold}
+        onPointerCancel={cancelHold} onPointerLeave={cancelHold} onBlur={cancelHold}
+        onKeyDown={event => {
+          if (event.key === ' ' || event.key === 'Enter') {
+            event.preventDefault()
+            if (!event.repeat) startHold()
+          }
+        }} onKeyUp={event => {
+          if (event.key === ' ' || event.key === 'Enter') {
+            event.preventDefault()
+            cancelHold()
+            tapTitle()
+          }
+        }}>TUNER{pureFifths && <small>Pure fifths</small>}</button></h1>
       <div className="tuner-reading">
         <strong>{reading?.note ?? '–'}</strong>
       </div>
@@ -154,7 +193,7 @@ export default function Tuner() {
           onClick={() => setPanel(panel === 'tolerance' ? null : 'tolerance')}>±{tolerance}¢</button>
       </div>
       {error && <p className="tuner-error" role="alert">{error}</p>}
-      {panel && <fieldset className="setting-menu">
+      {panel && <fieldset className="setting-menu" data-panel={panel}>
         <legend>{panel === 'reference' ? 'Reference pitch · A4' : 'Tuning tolerance'}</legend>
         {panel === 'reference' ? <>
           {presets.map(value => <button key={value} aria-pressed={reference === value}
@@ -173,11 +212,7 @@ export default function Tuner() {
           <button key={value} aria-pressed={value === tolerance}
             onClick={() => { setTolerance(Number(value)); setPanel(null) }}>{label} · ±{value} cents</button>)}
       </fieldset>}
-      <details className="tuner-extras">
-        <summary>More tuning options{pureFifths && ' · Pure fifths on'}</summary>
-        <label><input type="checkbox" checked={pureFifths}
-          onChange={event => setPureFifths(event.target.checked)} /> Pure fifths · violin</label>
-      </details>
+
     </div>
   )
 }
