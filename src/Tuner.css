@@ -159,7 +159,7 @@
   top: clamp(31px, 5vw, 48px);
   height: clamp(84px, 13vw, 128px);
   width: auto;
-  color: var(--ink);
+  color: #4FC3F7;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linejoin: round;
