@@ -1,5 +1,5 @@
 import ramuneLogo from './assets/ramune.svg'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import Tuner from './Tuner'
 import Metronome from './Metronome'
@@ -11,7 +11,14 @@ type Mode = 'tuner' | 'metronome'
 
 
 function App() {
-  const [activeMode, setMode] = useState<Mode>('tuner')
+  const [activeMode, setMode] = useState<Mode>(() => {
+    try { return localStorage.getItem('wondertune-mode') === 'metronome' ? 'metronome' : 'tuner' }
+    catch { return 'tuner' }
+  })
+  useEffect(() => {
+    try { localStorage.setItem('wondertune-mode', activeMode) }
+    catch { /* Storage can be unavailable in private browsing. */ }
+  }, [activeMode])
 
   const dragStart = useRef<number | null>(null)
   const dragged = useRef(false)
