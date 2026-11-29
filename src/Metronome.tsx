@@ -133,7 +133,7 @@ export default function Metronome() {
           onKeyDown={event => {
             if (event.key === 'Enter') event.currentTarget.blur()
             if (event.key === 'Escape') setBarDraft(null)
-          }} />}<span>BAR</span></div>
+          }} />}</div>
     <div className="beat-drops" aria-label={meter + ' time'}>
       {Array.from({length: beats}, (_, i) =>
         <button key={i} type="button" disabled={Boolean(context)}
@@ -179,6 +179,6 @@ export default function Metronome() {
       <div><button aria-label="Decrease tempo" disabled={bpm <= 30} onClick={() => setBpm(value => Math.max(30, value - 1))}>−1</button>
         <button aria-label="Increase tempo" disabled={bpm >= 240} onClick={() => setBpm(value => Math.min(240, value + 1))}>+1</button></div>
     </fieldset>}
-    {error && <p role="alert">{error}</p>}
+    {error && <p className="tuner-error" role="alert">{error}</p>}
   </div>
 }

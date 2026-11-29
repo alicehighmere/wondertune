@@ -1,9 +1,9 @@
 .metronome .metro-icon { cursor: default; }
-.beat-drops { display: flex; justify-content: space-evenly; align-items: center; gap: 6px; margin: 24px 0 36px; }
+.beat-drops { display: flex; justify-content: space-evenly; align-items: center; gap: 6px; height: 36px; margin: 0 0 calc(17px + var(--status-height) + 28px); }
 .beat-drops button {
-  width: clamp(18px, 5vw, 32px);
+  width: var(--drop-width); height: var(--drop-height);
   padding: 0; cursor: pointer;
-  aspect-ratio: 1;
+
   border-radius: 48% 52% 46% 54%;
   border: 1px solid #ffffffe0;
   background: radial-gradient(circle at 30% 23%, white, transparent 31%), linear-gradient(145deg,#ebffff96,#579ac18a);
@@ -33,10 +33,4 @@
 .meter-fraction b:first-child { padding-bottom: 2px; border-bottom: 1px solid currentColor; }
 .meter-fraction b:last-child { padding-top: 2px; }
 .metronome .setting-menu[data-panel=reference] button { grid-column: auto; }
-.metronome .control-row { gap: clamp(4px, 1.5vw, 14px); }
-@media (max-width: 430px) {
-  .metronome .control-row .mic-button { height: 46px; width: 46px; }
-  .metronome .control-row .mic-button[aria-expanded] { width: 63px; }
-}
-
 .beat-drops button[aria-pressed=true][data-lit=true] { box-shadow: inset 0 0 6px #267cff, 0 0 3px 2px white, 0 0 14px 5px #438dff; }

@@ -1,4 +1,7 @@
 .tuner {
+  --drop-width: 27px;
+  --drop-height: 24px;
+  --status-height: 24px;
   width: min(100%, 610px);
   padding: clamp(20px, 5vw, 48px);
   color: var(--ink);
@@ -31,7 +34,7 @@
   color: var(--ink);
   text-shadow: 0 1px 2px #ffffff80;
 }
-.tuner-reading { display: grid; gap: 12px; margin: 28px 0 34px; }
+.tuner-reading { height: clamp(2.4rem, 7vw, 3.4rem); align-items: center; display: grid; gap: 12px; margin: 28px 0 34px; }
 .tuner-reading strong { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1; }
 .tuner-reading span, .tuning-labels strong { font-variant-numeric: tabular-nums; }
 
@@ -60,8 +63,8 @@
 .tuning-drop {
   position: absolute;
   top: 50%;
-  width: 27px;
-  height: 24px;
+  width: var(--drop-width);
+  height: var(--drop-height);
   transform: translate(-50%, -50%);
   border: 1px solid #efffffbb;
   border-radius: 48% 52% 46% 54%;
@@ -80,6 +83,7 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 8px;
+  height: var(--status-height);
   margin: 17px 0 28px;
   font-size: 0.83rem;
 }
@@ -168,3 +172,35 @@
 }
 .violin-hole-left { left: 9%; }
 .violin-hole-right { right: 9%; transform: scaleX(-1); }
+
+.tuner h1 { display: grid; place-items: center; }
+.control-row { position: relative; }
+.tuner:has(.tuner-error) .tuning-labels { visibility: hidden; }
+.tuner .tuner-error {
+  position: absolute; bottom: calc(clamp(20px, 5vw, 48px) + 62px);
+  inset-inline: 12px; margin: 0; min-height: 48px;
+  display: grid; align-content: center; font-size: .76rem; line-height: 1.25;
+}
+@media (max-width: 440px) {
+  .control-row { gap: clamp(4px, 2vw, 9px); }
+  .control-row .mic-button { width: 44px; height: 44px; }
+  .control-row .mic-button[aria-expanded] { width: 63px; height: 44px; }
+  .tuner .tuner-error { bottom: calc(clamp(20px, 5vw, 48px) + 46px); }
+}
+.app .mode-nav {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 5px;
+  position: relative; isolation: isolate; touch-action: pan-y; user-select: none;
+}
+.mode-nav::before {
+  content: ''; position: absolute; inset-block: 5px; left: 5px;
+  width: calc(50% - 5px); border-radius: 999px; pointer-events: none;
+  background: linear-gradient(145deg,#ffffffab,#8ecffb77 70%,#edfbff99);
+  box-shadow: inset 0 1px 3px white, 0 2px 6px #28567c30;
+  transition: transform 300ms cubic-bezier(.24,.82,.2,1.08);
+}
+.mode-nav[data-mode=metronome]::before { transform: translateX(100%); }
+.app:has(.tuner) .mode-nav .nav-button {
+  position: relative; border: 0; background: transparent; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) { .mode-nav::before { transition: none; } }

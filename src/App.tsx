@@ -1,5 +1,5 @@
 import ramuneLogo from './assets/ramune.svg'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import './App.css'
 import Tuner from './Tuner'
 import Metronome from './Metronome'
@@ -13,6 +13,9 @@ type Mode = 'tuner' | 'metronome'
 function App() {
   const [activeMode, setMode] = useState<Mode>('tuner')
 
+  const dragStart = useRef<number | null>(null)
+  const dragged = useRef(false)
+
   return (
     <main className="app">
       <header className="app-header">
@@ -24,9 +27,29 @@ function App() {
           <span>WonderTune</span>
         </a>
 
-        <nav className="mode-nav">
-          <button type="button" className={activeMode === 'tuner' ? 'nav-button active' : 'nav-button'} onClick={() => setMode('tuner')}>TUNER</button>
-          <button type="button" className={activeMode === 'metronome' ? 'nav-button active' : 'nav-button'} onClick={() => setMode('metronome')}>METRONOME</button>
+        <nav className="mode-nav" aria-label="Instrument" data-mode={activeMode}
+          onPointerDown={event => {
+            if (!event.isPrimary || event.button !== 0) return
+            dragStart.current = event.clientX
+            dragged.current = false
+            if (event.target instanceof HTMLButtonElement) event.target.setPointerCapture(event.pointerId)
+          }}
+          onPointerCancel={() => { dragStart.current = null }}
+          onPointerMove={event => {
+            if (!event.isPrimary || dragStart.current === null) return
+            if (Math.abs(event.clientX - dragStart.current) > 8) dragged.current = true
+            if (dragged.current) {
+              const box = event.currentTarget.getBoundingClientRect()
+              setMode(event.clientX < box.left + box.width / 2 ? 'tuner' : 'metronome')
+            }
+          }}
+          onPointerUp={() => { dragStart.current = null }}
+          onClickCapture={event => {
+            if (dragged.current && event.detail) event.stopPropagation()
+            dragged.current = false
+          }}>
+          <button type="button" aria-pressed={activeMode === 'tuner'} className={activeMode === 'tuner' ? 'nav-button active' : 'nav-button'} onClick={() => setMode('tuner')}>TUNER</button>
+          <button type="button" aria-pressed={activeMode === 'metronome'} className={activeMode === 'metronome' ? 'nav-button active' : 'nav-button'} onClick={() => setMode('metronome')}>METRONOME</button>
         </nav>      
       </header>
 
