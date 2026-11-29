@@ -1,0 +1,42 @@
+.metronome .metro-icon { cursor: default; }
+.beat-drops { display: flex; justify-content: space-evenly; align-items: center; gap: 6px; margin: 24px 0 36px; }
+.beat-drops button {
+  width: clamp(18px, 5vw, 32px);
+  padding: 0; cursor: pointer;
+  aspect-ratio: 1;
+  border-radius: 48% 52% 46% 54%;
+  border: 1px solid #ffffffe0;
+  background: radial-gradient(circle at 30% 23%, white, transparent 31%), linear-gradient(145deg,#ebffff96,#579ac18a);
+  box-shadow: inset -1px -2px 4px #477fa155, 0 2px 3px #20476130;
+}
+.beat-drops button[data-lit=true] {
+  background-color: #337fff;
+  box-shadow: inset 0 0 6px white, 0 0 12px #439dff;
+  outline: 2px solid #2665bc;
+}
+.metronome input[type=number] {
+  justify-self: center; text-align: center; color: var(--ink);
+  background: #ffffff85; border: 1px solid #ffffffbd; border-radius: 10px; padding: 6px;
+}
+.bar-number, .bar-input {
+  font: 600 clamp(2.4rem, 7vw, 3.4rem)/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.bar-number { justify-self: center; background: transparent; border: 0; color: inherit; cursor: text; }
+.bar-input { width: 5ch; }
+
+
+.beat-drops button[aria-pressed=true] { border: 2px solid white;
+  box-shadow: inset 0 0 4px #fff, 0 0 4px 2px white, 0 0 12px 3px #ffffffbf; }
+.beat-drops button:disabled { opacity: 1; cursor: default; }
+.meter-fraction { display: inline-grid; line-height: 1; text-align: center; }
+.meter-fraction b:first-child { padding-bottom: 2px; border-bottom: 1px solid currentColor; }
+.meter-fraction b:last-child { padding-top: 2px; }
+.metronome .setting-menu[data-panel=reference] button { grid-column: auto; }
+.metronome .control-row { gap: clamp(4px, 1.5vw, 14px); }
+@media (max-width: 430px) {
+  .metronome .control-row .mic-button { height: 46px; width: 46px; }
+  .metronome .control-row .mic-button[aria-expanded] { width: 63px; }
+}
+
+.beat-drops button[aria-pressed=true][data-lit=true] { box-shadow: inset 0 0 6px #267cff, 0 0 3px 2px white, 0 0 14px 5px #438dff; }

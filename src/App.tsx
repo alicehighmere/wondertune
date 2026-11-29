@@ -2,6 +2,7 @@ import ramuneLogo from './assets/ramune.svg'
 import { useState } from 'react'
 import './App.css'
 import Tuner from './Tuner'
+import Metronome from './Metronome'
 
 
 
@@ -34,19 +35,7 @@ function App() {
         {activeMode === 'tuner' ? (
           <Tuner />
         ) : (
-          <>
-            <p className="eyebrow">METRONOME</p>
-            <h1>Find your tempo.</h1>
-            <p className="description">Keep a steady beat while you practise.</p>
-
-            <div className="tempo-display">
-              <span className="tempo-value">120</span>
-              <span className="tempo-unit">BPM</span>
-            </div>
-
-            <button type="button" className="primary-button" disabled>Metronome coming soon</button>
-            <p className="helper-text">Tempo controls and audio playback are coming next.</p>
-          </>
+          <Metronome />
         )}
       </section>
 
